@@ -1,7 +1,7 @@
 __pycache__/
 .vscode/
 venv311/
-.env
 
+.env
 app/assets/*
 !app/assets/assets.md

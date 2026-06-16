@@ -7,7 +7,7 @@ from app.views.dailys import DailysView
 from app.views.history import HistoryView
 from app.views.monthlys import MonthlysView
 from app.views.spots import SpotsView
-from app.views.esp32cam import Esp32camView
+from app.views.notes import NotesView
 
 ####################
 
@@ -29,12 +29,12 @@ class ParkingExpress:
 
     page.title = ":: Parking Express ::"
     page.window.width = 1200
-    page.window.height = 800
+    page.window.height = 900
     page.window.resizable = False
 
     page.on_route_change = self.on_route_change
 
-    page.go("/home")
+    page.go("/monthlys")
     page.update()
 
   #..................#
@@ -54,8 +54,8 @@ class ParkingExpress:
       self.page.views.append(MonthlysView(self).build())
     elif self.page.route == "/spots":
       self.page.views.append(SpotsView(self).build())
-    elif self.page.route == "/esp32cam":
-      self.page.views.append(Esp32camView(self).build())
+    elif self.page.route == "/notes":
+      self.page.views.append(NotesView(self).build())
 
     self.page.update()
   
@@ -69,12 +69,12 @@ class ParkingExpress:
   @property
   def _create_back_button(self):
     return ft.Container(
-      margin=ft.Margin.only(bottom=20),
       content=ft.AppBar(
         bgcolor="#D3DEEA",
         title=ft.Text("Regresar", weight=ft.FontWeight.BOLD, font_family="ChelseaMarket"),
         leading=ft.IconButton(icon=ft.Icons.ARROW_BACK, on_click=lambda: self.page.go("/home"))
-      )
+      ),
+      margin=ft.Margin.only(bottom=20)
     )
   #..................#
 
