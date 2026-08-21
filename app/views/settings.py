@@ -8,12 +8,9 @@ class SettingsView:
     self.parent = parent
     self.route = "/settings"
 
-  #..................#
-    
   def build(self):
     return ft.View(
       route=self.route,
-
       controls=[
 
         self.parent._create_back_button,
@@ -27,3 +24,6 @@ class SettingsView:
       bgcolor="#E2E8F0"
       
     )
+
+  #..................#
+  

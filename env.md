@@ -1,2 +1,5 @@
 # DATABASE
 - DB_NAME
+
+# INFO
+- VERSION

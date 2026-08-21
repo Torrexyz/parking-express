@@ -9,6 +9,8 @@ from app.views.monthlys import MonthlysView
 from app.views.spots import SpotsView
 from app.views.notes import NotesView
 
+from app.utils.dbconn import Datanager
+
 ####################
 
 class ParkingExpress:
@@ -16,8 +18,7 @@ class ParkingExpress:
   def __init__(self):
     self.page = None
     self.assetsRoute = "app/assets"
-
-  #..................#
+    self.dbconn = Datanager()
 
   def build(self, page: ft.Page):
     self.page = page
@@ -28,14 +29,16 @@ class ParkingExpress:
     }
 
     page.title = ":: Parking Express ::"
-    page.window.width = 1200
+    page.window.width = 1350
     page.window.height = 900
     page.window.resizable = False
 
     page.on_route_change = self.on_route_change
-
-    page.go("/monthlys")
+    page.go("/home")
     page.update()
+
+  def run(self):
+    ft.app(target=self.build)
 
   #..................#
 
@@ -65,6 +68,8 @@ class ParkingExpress:
       "x": self.page.window.width,
       "y": self.page.window.height
     })
+
+  #..................#
   
   @property
   def _create_back_button(self):
@@ -76,7 +81,6 @@ class ParkingExpress:
       ),
       margin=ft.Margin.only(bottom=20)
     )
+  
   #..................#
-
-  def run(self):
-    ft.app(target=self.build)
+  

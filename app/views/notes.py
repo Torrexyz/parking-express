@@ -7,13 +7,10 @@ class NotesView:
   def __init__(self, parent):
     self.parent = parent
     self.route = "/notes"
-  
-  #..................#
-    
+
   def build(self):
     return ft.View(
-      route=self.route,
-      
+      route=self.route,  
       controls=[
 
         self.parent._create_back_button,
@@ -27,3 +24,6 @@ class NotesView:
       bgcolor="#E2E8F0"
 
     )
+
+  #..................#
+  

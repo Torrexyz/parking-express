@@ -1,5 +1,7 @@
 import flet as ft
 
+import os
+
 ####################
 
 class HomeView:
@@ -8,13 +10,11 @@ class HomeView:
     self.parent = parent
     self.route = "/home"
   
-  #..................#
-
   def build(self):
     return ft.View(
       route=self.route,
-
       controls=[
+
         ft.Column(
           controls=[
 
@@ -54,7 +54,7 @@ class HomeView:
 
             ft.Container(
               content=ft.Text(
-                value="versión 0.2 (Beta)",
+                value=f"versión {os.getenv('VERSION')} (Beta)",
                 weight=ft.FontWeight.BOLD,
                 font_family="ChelseaMarket",
                 size=20
@@ -68,6 +68,7 @@ class HomeView:
           ],
           scroll=ft.ScrollMode.AUTO
         )
+
       ],
 
       padding=0,
@@ -76,6 +77,8 @@ class HomeView:
       bgcolor="#E2E8F0"
 
     )
+
+  #..................#
   
   @property
   def _invoke_buttons(self):
@@ -88,8 +91,6 @@ class HomeView:
       self._create_button("Ajustes", ft.Icons.SETTINGS, "#ABA5A0", "/settings"),
     ]
   
-  #..................#
-
   def _create_button(self, text, icon, color, page):
     return ft.Container(
       content=ft.Column(
@@ -111,3 +112,6 @@ class HomeView:
       on_click=lambda: self.parent.page.go(page)
 
     )
+
+  #..................#
+  

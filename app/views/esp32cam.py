@@ -7,13 +7,10 @@ class Esp32camView:
   def __init__(self, parent):
     self.parent = parent
     self.route = "/esp32cam"
-  
-  #..................#
     
   def build(self):
     return ft.View(
       route=self.route,
-
       controls=[
 
         self.parent._create_back_button,
@@ -27,3 +24,6 @@ class Esp32camView:
       bgcolor="#E2E8F0"
       
     )
+
+  #..................#
+  
